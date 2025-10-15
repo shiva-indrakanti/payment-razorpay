@@ -1,5 +1,5 @@
-import logo from './logo.svg';
 import './App.css';
+import './index.css';
 import InitiatePayment  from './components/InitiatePayment';
 
 function App() {

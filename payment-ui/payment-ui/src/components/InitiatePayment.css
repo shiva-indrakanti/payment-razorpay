@@ -1,0 +1,75 @@
+.payment-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #74ABE2 0%, #5563DE 100%); 
+  font-family: Arial, sans-serif;
+}
+
+.glass-container {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);        
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 300px;
+  width: 100%;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.glass-container h2 {
+  margin-bottom: 20px;
+  color: #111827;
+  font-size: 24px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.glass-container input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 16px;
+  outline: none;
+}
+
+.glass-container button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #74ABE2 0%, #5563DE 100%);
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.glass-container button:hover {
+  background: linear-gradient(135deg, #092a5b 0%, #000211 100%);
+}
+
+.glass-container button:disabled {
+  background: #073990;
+  cursor: not-allowed;
+}
+
+.response-box {
+  margin-top: 20px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 15px;
+  color: #111827;
+  font-size: 14px;
+  overflow-x: auto;
+}
