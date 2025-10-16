@@ -8,6 +8,7 @@ const InitiatePayment = () => {
   const [amount, setAmount] = useState("");
   const [customerId, setCustomerId] = useState("");
   const [loading, setLoading] = useState(false);
+  const [currency, setCurrency] = useState("");
 
   const initiatePayment = async () => {
     try {
@@ -19,13 +20,14 @@ const InitiatePayment = () => {
           productName,
           amount: parseFloat(amount),
           customerId,
+          currency
         }
       );
       console.log("Backend Response:", response.data);
       const orderData = response.data;
 
       if (orderData.rzpayOrderID) {
-        openRazorpay(orderData, customerId);
+        openRazorpay(orderData);
       } else {
         console.error("rzpayOrderID missing in response");
       }
@@ -61,6 +63,13 @@ const InitiatePayment = () => {
           value={customerId}
           onChange={(e) => setCustomerId(e.target.value)}
         />
+
+        <select id="currency" onChange={(e) => setCurrency(e.target.value)}> 
+          <option value="" disabled selected hidden>Select Currency</option>
+          <option value="INR">INR</option>
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+        </select>
 
         <button onClick={initiatePayment} disabled={loading}>
           {loading ? "Processing..." : "Process the Payment"}

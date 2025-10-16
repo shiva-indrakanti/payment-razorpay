@@ -40,6 +40,18 @@
   outline: none;
 }
 
+.glass-container select {
+  width: 70%;
+  padding: 12px;
+  margin-left: -38%;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 16px;
+  outline: none;
+}
+
 .glass-container button {
   width: 100%;
   padding: 12px;

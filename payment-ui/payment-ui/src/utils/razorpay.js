@@ -1,27 +1,25 @@
-export const openRazorpay = (orderData, customerId) => {
+export const openRazorpay = orderData => {
   if (!window.Razorpay) {
     alert("Razorpay SDK not loaded!");
     return;
   }
-  console.log('Entered');
+
   const options = {
     key: "rzp_test_RSphNiTfWyQCbU",
-    amount: orderData.amount || 10000,
-    currency: orderData.currency || "INR",
+    amount: orderData.amountInPaise,
+    currency: orderData.currency,
     name: "Payment App",
-    description: orderData.productName || "Test Transaction",
+    description: orderData.orderId + " - "+orderData.productName,
     order_id: orderData.razorpayOrderID,
     handler: function (response) {
-      alert("Payment Successful!");
+      alert("Payment Successful! your payment id : "+response.razorpay_payment_id);
       console.log("Payment success details:", response);
     },
     prefill: {
-      name: customerId,
-      email: "test@example.com",
-      contact: "96520660937",
+      name: orderData.customerName,
     },
     theme: {
-      color: "#3399cc",
+      color: "#3399CC",
     },
   };
   console.log("Opening Razorpay with:", options); 
