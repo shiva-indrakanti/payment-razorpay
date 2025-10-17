@@ -1,11 +1,11 @@
 import './App.css';
 import './index.css';
-import InitiatePayment  from './components/InitiatePayment';
+import { Outlet } from "react-router-dom";
 
 function App() {
   return (
-    <div className="App">
-      <InitiatePayment />
+    <div className="app-layout">
+      <Outlet /> 
     </div>
   );
 }

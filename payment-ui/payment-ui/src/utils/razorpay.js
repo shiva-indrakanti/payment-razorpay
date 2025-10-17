@@ -1,4 +1,4 @@
-export const openRazorpay = orderData => {
+export const openRazorpay = (orderData,navigate) => {
   if (!window.Razorpay) {
     alert("Razorpay SDK not loaded!");
     return;
@@ -14,6 +14,7 @@ export const openRazorpay = orderData => {
     handler: function (response) {
       alert("Payment Successful! your payment id : "+response.razorpay_payment_id);
       console.log("Payment success details:", response);
+      navigate("/payment-success", { state: { paymentID: response.razorpay_payment_id} });
     },
     prefill: {
       name: orderData.customerName,

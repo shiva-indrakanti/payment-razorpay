@@ -1,0 +1,28 @@
+.payment-success-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; 
+  background: linear-gradient(135deg, #74ABE2 0%, #5563DE 100%); 
+  font-family: Arial, sans-serif;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3); 
+  border-radius: 20px; 
+  padding: 40px 60px;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  max-width: 300px;
+}
+
+.glass-card h2 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+
+.glass-card p {
+  font-size: 1rem;
+}

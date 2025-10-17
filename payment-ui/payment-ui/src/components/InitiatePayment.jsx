@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import "./InitiatePayment.css";
 import { openRazorpay } from "../utils/razorpay";
+import { useNavigate } from "react-router-dom";
 
 const InitiatePayment = () => {
   const [productName, setProductName] = useState("");
@@ -9,6 +10,7 @@ const InitiatePayment = () => {
   const [customerId, setCustomerId] = useState("");
   const [loading, setLoading] = useState(false);
   const [currency, setCurrency] = useState("");
+  const navigate = useNavigate();
 
   const initiatePayment = async () => {
     try {
@@ -27,7 +29,7 @@ const InitiatePayment = () => {
       const orderData = response.data;
 
       if (orderData.rzpayOrderID) {
-        openRazorpay(orderData);
+        openRazorpay(orderData, navigate);
       } else {
         console.error("rzpayOrderID missing in response");
       }
